@@ -1,0 +1,37 @@
+<div class="parent-container">
+  <div class="imagecontainer">
+    <img src="/assets/main.jpg" alt="main">
+  </div>
+  <div class="container">
+    <img src="/assets/logo.png" class="logo">
+    <h1 style="color: white; align-self: start; margin-left: 40px;">Sign Up</h1>
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div class="signup-field">
+        <input type="email" formControlName="email" placeholder="Email">
+        <div *ngIf="signupForm.get('email')?.invalid && (signupForm.get('email')?.dirty || signupForm.get('email')?.touched)">
+          <small *ngIf="signupForm.get('email')?.errors?.['required']" class="error">Email is required</small>
+          <small *ngIf="signupForm.get('email')?.errors?.['email']" class="error">Invalid email address</small>
+        </div>
+        <input type="password" formControlName="password" placeholder="Password">
+        <div *ngIf="signupForm.get('password')?.invalid && (signupForm.get('password')?.dirty || signupForm.get('password')?.touched)">
+          <small *ngIf="signupForm.get('password')?.errors?.['required']" class="error">Password is required</small>
+          <small *ngIf="signupForm.get('password')?.errors?.['minlength']" class="error">Password must be at least 6 characters long</small>
+        </div>
+        <input type="password" formControlName="confirmPassword" placeholder="Repeat Password">
+        <div *ngIf="signupForm.errors?.['mismatch'] && (signupForm.get('confirmPassword')?.dirty || signupForm.get('confirmPassword')?.touched)">
+          <small class="error">Passwords must match</small>
+        </div>
+        <button type="submit" class="button" [disabled]="signupForm.invalid">Sign Up</button>
+      </div>
+      <div class="checkbox">
+        <input type="checkbox" name="remember me" id="">
+        <p style="color: white; margin-right: 210px;">Remember me</p>
+      </div>
+      <div class="register">Already have an account?
+        <a href="/login" style="color: white;">Log In</a>
+      </div>
+    </form>
+  </div>
+</div>
+<hr style="border: 10px solid #232323; margin-top: 65px; margin-bottom: -1px;">
+<app-footer></app-footer>

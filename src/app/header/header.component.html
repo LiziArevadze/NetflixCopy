@@ -1,0 +1,17 @@
+  <header class="header">
+    <div class="container">
+      <img src="/assets/logo.png" alt="" class="logo">
+      <div class="buttons">
+        <div class="dropdown" (click)="toggleDropdown()">
+          <button class="languages-button">
+            <mat-icon class="translate">translate</mat-icon>{{ selectedLanguage }}
+            <mat-icon class="dropdown-icon">arrow_drop_down</mat-icon>
+          </button>
+          <div class="dropdown-content">
+            <a *ngFor="let language of languages" (click)="selectLanguage(language)">{{ language }}</a>
+          </div>
+        </div>
+        <button class="sign-in-button"><a href="/login">Sign in</a></button>
+      </div>
+    </div>
+  </header>

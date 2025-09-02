@@ -1,0 +1,54 @@
+<app-homeheader></app-homeheader>
+<div class="bridgerton-container">
+    <div class="bridgerton-maintext">BRIDGERTON</div>
+    <div class="bridgerton-subtext">In this romantic drama series, a wallflower looks for a husband and happiness in London's high society.</div>
+</div>
+<div class="button-container">
+    <button class="secondary-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#000000" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.2521 12L2.83984 22.6259L2.83984 1.37402L21.2521 12Z"/>
+        </svg>Play
+    </button>
+    <button class="primary-btn">Add to List</button>
+</div>
+<div class="image-container">
+    <img src="/assets/suggested.jpg" alt="Bridgerton">
+</div>
+<div class="filter-buttons-container">
+    <button class="filter-btn" (click)="showGenres()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16l-6-8h12z"/>
+        </svg>
+        Genres
+    </button>
+    <button class="filter-btn" (click)="showCountries()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16l-6-8h12z"/>
+        </svg>
+        Countries
+    </button>
+    <button class="filter-btn" (click)="showReviews()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16l-6-8h12z"/>
+        </svg>
+        Reviews
+    </button>
+</div>
+<div class="genres-list" *ngIf="genresVisible">
+    <a *ngFor="let genre of uniqueGenres" (click)="filterByGenre(genre)">{{ genre }}</a>
+</div>
+<div class="countries-list" *ngIf="countriesVisible">
+    <a *ngFor="let country of uniqueCountries" (click)="filterByCountry(country)">{{ country }}</a>
+</div>
+<div class="reviews-list" *ngIf="reviewsVisible">
+    <a *ngFor="let review of uniqueReviews" (click)="filterByReview(review)">{{ review }} Stars</a>
+</div>
+<div class="movie-container">
+    <div class="movie-card-container" *ngFor="let movie of filteredMovies">
+        <div class="movie-card">
+            <img [src]="movie.image" [alt]="movie.title">
+        </div>
+        <button class="add-to-list-btn" (click)="addToMyList(movie)">Add to List</button>
+    </div>
+</div>
+<app-homefooter></app-homefooter>

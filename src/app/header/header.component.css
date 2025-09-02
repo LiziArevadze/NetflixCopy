@@ -1,0 +1,97 @@
+.header {
+    background-color: transparent;
+  }
+  
+  .container {
+    width: 100%;
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+  }
+  
+  .translate {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  
+  .logo {
+    margin-left: 130px; 
+    margin-top: 20px;
+  }
+  
+  .buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    margin-right: 180px;
+  }
+  
+  .languages-button {
+    border: 1px solid white;
+    color: white;
+    border-radius: 5px;
+    height: 30px;
+    width: 110px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: roboto;
+    font-weight: 500;
+    background-color: transparent;
+    font-size: 14px;
+  }
+  
+  .sign-in-button {
+    border: 1px solid #E50914;
+    background-color: #E50914;
+    font-family: roboto;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 5px;
+    height: 30px;
+    width: 80px;
+    cursor: pointer;
+  }
+  
+  a {
+    color: white;
+  }
+  
+  a:link {
+    text-decoration: none;
+  }
+  
+  .dropdown {
+    position: relative;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+  
+  .dropdown.active .dropdown-content {
+    display: block;
+  }
+  
+  .dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+  }
+  
+  .dropdown-icon {
+    margin-left: 5px;
+  }
+  
